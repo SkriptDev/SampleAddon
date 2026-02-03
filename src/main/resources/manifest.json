@@ -1,0 +1,10 @@
+{
+  "Main": "com.github.skriptdev.addon.SampleAddon",
+  "Name": "SampleAddon",
+  "Version": "$addonVersion",
+  "Description": "A sample addon",
+  "Website": "https://github.com/SkriptDev/SampleAddon",
+  "Authors": [
+    "ShaneBee"
+  ]
+}
