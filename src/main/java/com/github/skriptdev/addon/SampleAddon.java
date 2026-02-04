@@ -31,6 +31,7 @@ public class SampleAddon extends HySkriptAddon {
     @Override
     public void setup() {
         SkriptLogger logger = Skript.getInstance().getLogger();
+        logger.info("Loading SampleAddon");
 
         // You will need a new registration to register your syntaxes.
         this.reg = new SkriptRegistration(this, logger);
@@ -39,9 +40,6 @@ public class SampleAddon extends HySkriptAddon {
         // You don't have to do this in another class,
         // But it helps with organization.
         ElementRegistration.registerElements(this.reg);
-
-        // Finalize registration.
-        this.reg.register();
 
         logger.info("SampleAddon loaded");
     }
@@ -61,6 +59,8 @@ public class SampleAddon extends HySkriptAddon {
 
     @Override
     public SkriptRegistration getSkriptRegistration() {
+        // Make sure to return your registration here so
+        // HySkript can finish registering your elements.
         return this.reg;
     }
 

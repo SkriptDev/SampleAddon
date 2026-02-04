@@ -26,14 +26,17 @@ dependencies {
 }
 
 tasks {
+    // Not required, but this is a simple task to quickly build your addon into the HySkript addons folder.
     register("server", Copy::class) {
         dependsOn("jar")
         from("build/libs") {
             include("SampleAddon-*.jar")
+            // Change this to wherever your server is located
             destinationDir = file("/Users/ShaneBee/Desktop/Server/Hytale/Creative/mods/skript_HySkript/addons")
         }
     }
     processResources {
+        // This is used to replace the version in your addon's manifest.json file
         filesNotMatching("assets/**") {
             expand("addonVersion" to project.version)
         }
