@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.github.SkriptDev:HySkript:1.0.0-addon-test") // TODO change before release
+    compileOnly("com.github.SkriptDev:HySkript:1.0.0-beta5") // TODO change before release
     compileOnly("com.hypixel.hytale:Server:${hytaleVersion}")
 }
 

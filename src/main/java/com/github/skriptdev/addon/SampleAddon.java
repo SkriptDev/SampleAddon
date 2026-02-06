@@ -2,8 +2,6 @@ package com.github.skriptdev.addon;
 
 import com.github.skriptdev.addon.elements.ElementRegistration;
 import com.github.skriptdev.skript.api.skript.addon.HySkriptAddon;
-import com.github.skriptdev.skript.plugin.Skript;
-import com.github.skriptdev.skript.skriptparser.log.SkriptLogger;
 import com.github.skriptdev.skript.skriptparser.registration.SkriptRegistration;
 
 public class SampleAddon extends HySkriptAddon {
@@ -29,19 +27,18 @@ public class SampleAddon extends HySkriptAddon {
      * but before variables/scripts are loaded.
      */
     @Override
-    public void setup() {
-        SkriptLogger logger = Skript.getInstance().getLogger();
-        logger.info("Loading SampleAddon");
+    public void start() {
+        log("Loading SampleAddon");
 
         // You will need a new registration to register your syntaxes.
-        this.reg = new SkriptRegistration(this, logger);
+        this.reg = new SkriptRegistration(this);
 
         // Start registering your elements.
         // You don't have to do this in another class,
         // But it helps with organization.
         ElementRegistration.registerElements(this.reg);
 
-        logger.info("SampleAddon loaded");
+        log("SampleAddon loaded");
     }
 
     @Override
@@ -66,6 +63,11 @@ public class SampleAddon extends HySkriptAddon {
 
     public static SampleAddon getInstance() {
         return INSTANCE;
+    }
+
+    public static void log(String message, Object... args) {
+        if (args.length > 0) message = String.format(message, args);
+        INSTANCE.getHytaleLogger().atInfo().log(message);
     }
 
 }
