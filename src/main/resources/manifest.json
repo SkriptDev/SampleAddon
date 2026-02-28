@@ -1,10 +1,22 @@
 {
-  "Main": "com.github.skriptdev.addon.SampleAddon",
+  "Main": "com.github.skriptdev.addon.SampleAddonPlugin",
+  "Group": "MyAddon",
   "Name": "SampleAddon",
   "Version": "$addonVersion",
+  "ServerVersion": "$serverVersion",
   "Description": "A sample addon",
   "Website": "https://github.com/SkriptDev/SampleAddon",
   "Authors": [
-    "ShaneBee"
-  ]
+    {
+      "Name": "ShaneBee",
+      "Url": "https://github.com/ShaneBeee"
+    }
+  ],
+  "LoadBefore": {
+    "skript:HySkript": "*"
+  },
+  "Dependencies": {},
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": false
 }
