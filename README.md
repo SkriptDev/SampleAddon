@@ -1,6 +1,9 @@
 # SampleAddon
 A sample HySkript addon.
 
+This version creates an addon that goes in HySkript's addon folder.  
+If you are looking to create a plugin version, see the [Mod](https://github.com/SkriptDev/SampleAddon/tree/mod) for an example.  
+
 You can dig through the code to learn how to make an addon.  
 This addon demonstrates how to create a basic HySkript addon with type registration and syntax registration.
 
